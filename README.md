@@ -40,6 +40,25 @@ Other scripts:
 
 There is no automated test suite yet.
 
+## Running the backend
+
+From the project root, create a Python virtual environment, install the dependencies, and start the FastAPI development server.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+fastapi dev server/main.py
+```
+
+In a second terminal, check that the server responds.
+
+```bash
+curl --fail http://127.0.0.1:8000/api/health
+```
+
+The expected response is `{"ok":true}`.
+
 ## API key (BYOK)
 
 The app uses your own Gemini API key.
