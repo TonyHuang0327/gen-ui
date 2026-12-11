@@ -38,8 +38,6 @@ Other scripts:
 | `npm run lint` | Run ESLint |
 | `npm run preview` | Preview the production build |
 
-There is no automated test suite yet.
-
 ## Running the backend
 
 From the project root, create a Python virtual environment, install the dependencies, and start the FastAPI development server.
@@ -58,6 +56,18 @@ curl --fail http://127.0.0.1:8000/api/health
 ```
 
 The expected response is `{"ok":true}`.
+
+### Running backend tests
+
+From the project root, use the virtual environment created above.
+
+```bash
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest server/test_main.py
+```
+
+The test checks that `GET /api/health` returns HTTP 200 and `{"ok": true}`. You can run it with the development server stopped.
 
 ## API key (BYOK)
 
