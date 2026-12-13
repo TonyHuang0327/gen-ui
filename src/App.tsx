@@ -15,7 +15,7 @@ function App() {
   const [uiTree, setUiTree] = useState<UiPage>(mockResponse);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
+  
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const trimmed = prompt.trim();
