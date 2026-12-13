@@ -1,9 +1,16 @@
 from fastapi import FastAPI, HTTPException
 import json
 from schemas import GenerationCreate
-from generations import save_generation, get_generation
+from generations import save_generation, get_generation, create_table
+from contextlib import asynccontextmanager
 
-app = FastAPI()
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    create_table()
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
 
 
 @app.get("/api/health")
